@@ -1,0 +1,16 @@
+# Se excluyen las dependencias de Node.js.
+node_modules/
+
+# Se protegen las variables de entorno y credenciales.
+.env
+.env.*
+!.env.example
+
+# Se excluyen los archivos generados por macOS.
+.DS_Store
+
+# Se excluyen los registros de ejecución.
+*.log
+
+# Se excluyen los respaldos de la base de datos.
+backups/

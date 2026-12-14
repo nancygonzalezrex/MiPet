@@ -1,0 +1,93 @@
+/* Se definen los colores corporativos de MiPet. */
+:root {
+    --morado: #382583;
+    --turquesa: #0095AD;
+    --azul-oscuro: #242052;
+    --lavanda: #F3F0FC;
+    --blanco: #FFFFFF;
+}
+
+/* Estilos generales del sistema. */
+body {
+    font-family: Arial, sans-serif;
+    color: var(--azul-oscuro);
+    margin: 0;
+}
+
+/* Se centra la pantalla de inicio de sesión. */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--lavanda);
+    padding: 20px;
+}
+
+/* Diseño de la tarjeta de acceso. */
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 35px;
+    background-color: var(--blanco);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(36, 32, 82, 0.12);
+}
+
+/* Se ajusta el logo sin alterar sus proporciones. */
+.login-logo {
+    width: 260px;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 24px;
+}
+
+/* Estilos de los títulos y textos. */
+.login-card h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--morado);
+}
+
+.login-card p,
+.login-card footer {
+    color: #6B7280;
+    font-size: 14px;
+}
+
+/* Estilos de los campos del formulario. */
+.form-label {
+    font-weight: 600;
+}
+
+.form-control {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    border-color: var(--turquesa);
+    box-shadow: 0 0 0 3px rgba(0, 149, 173, 0.15);
+}
+
+/* Diseño del botón principal de MiPet. */
+.btn-mipet,
+.btn-mipet:disabled {
+    background-color: var(--morado);
+    color: var(--blanco);
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn-mipet:hover:not(:disabled) {
+    background-color: var(--azul-oscuro);
+    color: var(--blanco);
+}
+
+/* Se adapta la tarjeta a pantallas pequeñas. */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 24px;
+    }
+}
