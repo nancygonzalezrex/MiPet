@@ -1,0 +1,211 @@
+/* Se definen los colores corporativos de MiPet. */
+:root {
+    --morado: #382583;
+    --azul-oscuro: #242052;
+    --turquesa: #0095AD;
+    --fondo: #F3F0FC;
+    --blanco: #FFFFFF;
+    --gris: #64748B;
+}
+
+/* Se establecen los estilos generales. */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background-color: var(--fondo);
+    color: var(--azul-oscuro);
+}
+
+/* Se configura el encabezado. */
+.encabezado {
+    background-color: var(--blanco);
+    box-shadow: 0 2px 10px rgba(56, 37, 131, 0.08);
+}
+
+.encabezado-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.logo {
+    width: 180px;
+    max-width: 100%;
+}
+
+.usuario-portal {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.usuario-portal span {
+    display: block;
+    font-size: 14px;
+    color: var(--gris);
+}
+
+/* Se configura el contenido principal. */
+.contenido-principal {
+    flex: 1;
+    padding-top: 35px;
+    padding-bottom: 35px;
+}
+
+.bienvenida {
+    background-color: var(--blanco);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    border-left: 5px solid var(--turquesa);
+}
+
+.bienvenida h1 {
+    color: var(--morado);
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.bienvenida p {
+    color: var(--gris);
+    margin-bottom: 0;
+}
+
+.titulo-seccion {
+    color: var(--morado);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Se organiza el listado de mascotas. */
+.lista-mascotas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 340px));
+    gap: 25px;
+}
+
+/* Se diseñan las tarjetas de mascotas. */
+.tarjeta-mascota {
+    background-color: var(--blanco);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(56, 37, 131, 0.08);
+}
+
+.icono-mascota {
+    background-color: var(--fondo);
+    border-radius: 12px;
+    text-align: center;
+    font-size: 65px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.tarjeta-mascota h3 {
+    color: var(--morado);
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.tarjeta-mascota p {
+    color: var(--gris);
+    margin-bottom: 8px;
+}
+
+/* Se definen los botones del portal. */
+.btn-mipet {
+    background-color: var(--morado);
+    color: var(--blanco);
+    border: 1px solid var(--morado);
+}
+
+.btn-mipet:hover {
+    background-color: var(--azul-oscuro);
+    color: var(--blanco);
+}
+
+.btn-salir {
+    color: var(--morado);
+    border: 1px solid var(--morado);
+}
+
+.btn-salir:hover {
+    background-color: var(--morado);
+    color: var(--blanco);
+}
+
+/* Se configura la presentación del historial clínico. */
+.ficha-clinica {
+    background-color: var(--blanco);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(56, 37, 131, 0.08);
+}
+
+.ficha-clinica h2,
+.ficha-clinica h3 {
+    color: var(--morado);
+    font-weight: bold;
+}
+
+.ficha-clinica h3 {
+    font-size: 20px;
+    margin-top: 25px;
+}
+
+.table thead th {
+    background-color: var(--fondo);
+    color: var(--azul-oscuro);
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Se configura el pie de página. */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--gris);
+    font-size: 14px;
+}
+
+/* Se adapta la interfaz a dispositivos móviles. */
+@media (max-width: 576px) {
+
+    .encabezado-contenido {
+        flex-direction: column;
+    }
+
+    .usuario-portal {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .logo {
+        width: 150px;
+    }
+
+    .bienvenida {
+        padding: 20px;
+    }
+
+    .bienvenida h1 {
+        font-size: 24px;
+    }
+
+    .lista-mascotas {
+        grid-template-columns: 1fr;
+    }
+
+    .ficha-clinica {
+        padding: 15px;
+    }
+}

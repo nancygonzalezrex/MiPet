@@ -34,9 +34,17 @@ formulario.addEventListener('submit', async (evento) => {
 
         mensaje.textContent = datos.mensaje;
 
-        if (respuesta.ok) {
-            formulario.reset();
-        }
+      // Se redirige al usuario según su rol.
+    if (respuesta.ok) {
+    formulario.reset();
+
+   // Se redirige al usuario según su rol.
+    if (datos.usuario.rol === 'veterinario') {
+    window.location.replace('/veterinario');
+    } else if (datos.usuario.rol === 'tutor') {
+    window.location.replace('/tutor');
+    }
+}
 
     } catch (error) {
         // Se gestionan los errores de comunicación.

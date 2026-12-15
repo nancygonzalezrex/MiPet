@@ -1,0 +1,225 @@
+/* Se definen los colores corporativos de MiPet. */
+:root {
+    --morado: #382583;
+    --azul: #242052;
+    --turquesa: #0095AD;
+    --fondo: #F3F0FC;
+    --blanco: #FFFFFF;
+    --gris: #64748B;
+}
+
+/* Se establece la distribución general del panel. */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--azul);
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Se diseña el menú lateral. */
+.sidebar {
+    width: 260px;
+    background: var(--blanco);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid #E5E7EB;
+}
+
+.sidebar-logo {
+    width: 190px;
+    margin: 0 auto 25px;
+}
+
+/* Se presentan los datos del veterinario. */
+.perfil {
+    background: var(--fondo);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+}
+
+.perfil small {
+    display: block;
+    color: var(--gris);
+    margin-top: 4px;
+}
+
+/* Se aplican los estilos de navegación. */
+.menu {
+    display: grid;
+    gap: 5px;
+}
+
+.menu-item {
+    border: none;
+    background: transparent;
+    color: var(--azul);
+    text-align: left;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.menu-item:hover {
+    background: var(--fondo);
+}
+
+.menu-item.activo {
+    background: var(--morado);
+    color: var(--blanco);
+}
+
+/* Se personaliza el botón de cierre de sesión. */
+.btn-salir {
+    margin-top: auto;
+    padding: 12px;
+    border: 1px solid var(--morado);
+    border-radius: 8px;
+    background: var(--blanco);
+    color: var(--morado);
+}
+
+.btn-salir:hover {
+    background: var(--fondo);
+}
+
+/* Se organiza el contenido principal. */
+.contenido {
+    margin-left: 260px;
+    padding: 32px;
+    flex: 1;
+    min-width: 0;
+}
+
+.encabezado {
+    margin-bottom: 28px;
+}
+
+.encabezado h1 {
+    color: var(--morado);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.encabezado p {
+    color: var(--gris);
+}
+
+/* Se diseñan las tarjetas y los paneles de información. */
+.tarjeta,
+.panel {
+    background: var(--blanco);
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(36, 32, 82, 0.06);
+}
+
+.tarjeta {
+    height: 100%;
+    border-top: 4px solid var(--turquesa);
+}
+
+.tarjeta span {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+.tarjeta h2 {
+    color: var(--morado);
+    font-size: 32px;
+    font-weight: 700;
+    margin: 12px 0 0;
+}
+
+.panel h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Se distribuyen el buscador y el botón de registro. */
+.acciones {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.acciones input {
+    flex: 1;
+}
+
+.btn-mipet {
+    background: var(--morado);
+    color: var(--blanco);
+    border: none;
+    white-space: nowrap;
+    padding: 10px 18px;
+}
+
+.btn-mipet:hover {
+    background: var(--azul);
+    color: var(--blanco);
+}
+
+/* Se personaliza la tabla de registros. */
+.table th {
+    background: var(--fondo);
+    color: var(--azul);
+    padding: 14px;
+    font-size: 14px;
+}
+
+.table td {
+    padding: 14px;
+    font-size: 14px;
+}
+
+/* Se incorpora el pie de página. */
+.pie {
+    text-align: center;
+    color: var(--gris);
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+/* Se adapta el diseño a dispositivos móviles. */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .menu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .btn-salir {
+        margin-top: 15px;
+    }
+
+    .contenido {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .acciones {
+        flex-direction: column;
+    }
+
+    .tarjeta,
+    .panel {
+        padding: 15px;
+    }
+}

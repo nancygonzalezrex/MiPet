@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiPet | Panel veterinario</title>
+
+    <!-- Se incorporan Bootstrap y los estilos del panel. -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+  </head>
+
+  <body>
+    <!-- Se incorpora el menú lateral del módulo veterinario. -->
+    <aside class="sidebar">
+      <img src="/images/logo-mipet.png" alt="MiPet" class="sidebar-logo" />
+
+      <div class="perfil">
+        <strong id="nombreUsuario">Veterinario</strong>
+        <small>Módulo veterinario</small>
+      </div>
+
+      <nav class="menu" aria-label="Menú veterinario">
+        <button class="menu-item activo" data-seccion="inicio">Inicio</button>
+        <button class="menu-item" data-seccion="tutores">Tutores</button>
+        <button class="menu-item" data-seccion="mascotas">Mascotas</button>
+        <button class="menu-item" data-seccion="consultas">
+          Consultas veterinarias
+        </button>
+        <button class="menu-item" data-seccion="vacunas">Vacunas</button>
+        <button class="menu-item" data-seccion="medicamentos">
+          Medicamentos
+        </button>
+        <button class="menu-item" data-seccion="controles">
+          Controles veterinarios
+        </button>
+        <button class="menu-item" data-seccion="patologias">Patologías</button>
+        <button class="menu-item" data-seccion="cuentas">
+          Cuentas de tutores
+        </button>
+      </nav>
+
+      <button id="cerrarSesion" class="btn-salir">Cerrar sesión</button>
+    </aside>
+
+    <!-- Se establece el contenido principal del panel. -->
+    <main class="contenido">
+      <header class="encabezado">
+        <h1>Panel veterinario</h1>
+        <p>Bienvenido al sistema de gestión veterinaria MiPet.</p>
+      </header>
+
+      <section id="inicio">
+        <!-- Se presentan los indicadores generales del sistema. -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <article class="tarjeta">
+              <span>Tutores registrados</span>
+              <h2 id="totalTutores">—</h2>
+            </article>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <article class="tarjeta">
+              <span>Mascotas registradas</span>
+              <h2 id="totalMascotas">—</h2>
+            </article>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <article class="tarjeta">
+              <span>Consultas veterinarias</span>
+              <h2 id="totalConsultas">—</h2>
+            </article>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <article class="tarjeta">
+              <span>Próximos controles</span>
+              <h2 id="totalControles">—</h2>
+            </article>
+          </div>
+        </div>
+
+        <!-- Se incorpora el listado y buscador de mascotas. -->
+        <section class="panel">
+          <h2>Mascotas registradas</h2>
+
+          <div class="acciones">
+            <input
+              type="search"
+              id="buscarMascota"
+              class="form-control"
+              aria-label="Buscar mascota o tutor"
+              placeholder="Buscar mascota o tutor..."
+            />
+
+            <button id="registrarMascota" class="btn btn-mipet">
+              + Registrar mascota
+            </button>
+          </div>
+
+          <!-- Se establece la tabla para mostrar los registros. -->
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th>Mascota</th>
+                  <th>Especie</th>
+                  <th>Raza</th>
+                  <th>Tutor</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+
+              <tbody id="tablaMascotas">
+                <tr>
+                  <td colspan="5" class="text-center">
+                    Información pendiente de cargar.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- Se reserva un espacio para los módulos del sistema. -->
+      <section id="moduloContenido" hidden></section>
+
+      <footer class="pie">MiPet © 2026 | Gestión Veterinaria</footer>
+    </main>
+
+    <!-- Se incorporan los módulos JavaScript del panel. -->
+    <script src="/js/tutores.js"></script>
+    <script src="/js/mascotas.js"></script>
+    <script src="/js/clinica.js"></script>
+    <script src="/js/historial.js"></script>
+    <script src="/js/cuentas.js"></script>
+    <script src="/js/dashboard.js"></script>
+  </body>
+</html>
